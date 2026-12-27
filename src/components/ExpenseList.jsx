@@ -1,8 +1,9 @@
-function ExpenseList({expenses}) {
+function ExpenseList({expenses,onDelete}) {
     return(
         <ul>
             {expenses.map((item,index) => (
-                <li key={index}>{item.name}-₹{item.amount}-{item.category}-{item.date}</li>
+                <li key={item.id}>{item.name}-₹{item.amount}-{item.category}-{item.date}<button onClick={()=>onDelete(item.id)}>Delete</button>
+                </li>
             ))}
         </ul>
     )
