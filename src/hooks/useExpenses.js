@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import {useEffect, useState} from 'react'
 
 function useExpenses() {
-     const [expenses, setExpenses] = useState([])
+     const [expenses, setExpenses] = useState(()=>JSON.parse(localStorage.getItem('expenses'))??[])
      const [editing, setEditing] = useState(null)
+    useEffect(() => {localStorage.setItem(('expenses'), JSON.stringify(expenses))},[expenses])
   function addExpense(expense) {
   setExpenses([...expenses, { ...expense, id: crypto.randomUUID() }])
   }

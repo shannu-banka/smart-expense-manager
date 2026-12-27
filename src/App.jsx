@@ -9,8 +9,14 @@ function App() {
   return (
     <>
       <Header />
-      <ExpenseForm onAdd={addExpense} />
-      <p>Total items:{expenses.length}</p>
+        <ExpenseForm
+            key={editing?.id ?? 'new'}
+            editing={editing}
+            onAdd={addExpense}
+            onUpdate={updateExpense}
+            onDone={() => setEditing(null)}
+        />
+        <p>Total items:{expenses.length}</p>
         <ExpenseList expenses={expenses} onDelete={deleteExpense} onEdit={setEditing} />
         <p>Editing:{editing?.name}</p>
     </>
