@@ -4,11 +4,12 @@ import ExpenseForm from "./components/ExpenseForm.jsx";
 import './App.css'
 
 function App() {
-
+    const { expenses, addExpense } = useExpenses()
   return (
     <>
       <Header />
-      <ExpenseForm />
+      <ExpenseForm onAdd={addExpense} />
+      <p>Total items:{expenses.length}</p>
     </>
   )
 }

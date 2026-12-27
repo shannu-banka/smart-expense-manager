@@ -1,5 +1,5 @@
 import { useState } from 'react'
-function ExpenseForm(){
+function ExpenseForm({onAdd}){
     const [name, setName] = useState('')
     const [amount, setAmount] = useState('')
     const [category, setCategory] = useState('')
@@ -7,6 +7,7 @@ function ExpenseForm(){
     const [date, setDate] = useState('')
     function handleSubmit(e){
         e.preventDefault()
+        onAdd({ name, amount, category, note, date })
         console.log(name)
         console.log(amount)
         console.log(category)
