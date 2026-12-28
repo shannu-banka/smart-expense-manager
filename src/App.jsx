@@ -1,3 +1,5 @@
+
+import Dashboard from './components/Dashboard'
 import ExpenseList from './components/ExpenseList'
 import useExpenses from './hooks/useExpenses'
 import Header from './components/Header';
@@ -9,6 +11,7 @@ function App() {
   return (
     <>
       <Header />
+        <Dashboard expenses={expenses}  />
         <ExpenseForm
             key={editing?.id ?? 'new'}
             editing={editing}
@@ -16,9 +19,7 @@ function App() {
             onUpdate={updateExpense}
             onDone={() => setEditing(null)}
         />
-        <p>Total items:{expenses.length}</p>
         <ExpenseList expenses={expenses} onDelete={deleteExpense} onEdit={setEditing} />
-        <p>Editing:{editing?.name}</p>
     </>
   )
 }
