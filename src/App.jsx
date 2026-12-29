@@ -1,4 +1,3 @@
-
 import Dashboard from './components/Dashboard'
 import ExpenseList from './components/ExpenseList'
 import useExpenses from './hooks/useExpenses'
@@ -10,16 +9,15 @@ function App() {
     const { expenses, addExpense, deleteExpense, updateExpense, editing, setEditing} = useExpenses()
   return (
     <>
-      <Header />
-        <Dashboard expenses={expenses}  />
-        <ExpenseForm
-            key={editing?.id ?? 'new'}
-            editing={editing}
-            onAdd={addExpense}
-            onUpdate={updateExpense}
-            onDone={() => setEditing(null)}
-        />
-        <ExpenseList expenses={expenses} onDelete={deleteExpense} onEdit={setEditing} />
+        <div className="app-container">
+            <Header />
+            <Dashboard expenses={expenses}  />
+            <div className="app-grid">
+             <ExpenseForm key={editing?.id ?? 'new'} editing={editing} onAdd={addExpense} onUpdate={updateExpense} onDone={() => setEditing(null)} />
+                <ExpenseList expenses={expenses} onEdit={setEditing}
+                onDelete={(id) => { deleteExpense(id); if (editing?.id === id) setEditing(null) }} />
+             </div>
+        </div>
     </>
   )
 }

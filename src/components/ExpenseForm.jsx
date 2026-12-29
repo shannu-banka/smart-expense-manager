@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import CategorySelect from './CategorySelect.jsx'
 
 function ExpenseForm({ editing, onAdd, onUpdate, onDone }) {
   const [name, setName] = useState(editing?.name ?? '')
@@ -9,39 +10,34 @@ function ExpenseForm({ editing, onAdd, onUpdate, onDone }) {
 
   function handleSubmit(e) {
     e.preventDefault()
+    if (!category) return alert('Please choose a category')
     const data = { name, amount, category, note, date }
-
     if (editing) {
       onUpdate({ ...data, id: editing.id })
       onDone()
     } else {
       onAdd(data)
     }
-
-    setName('')
-    setAmount('')
-    setCategory('')
-    setNote('')
-    setDate('')
+    setName(''); setAmount(''); setCategory(''); setNote(''); setDate('')
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <input type="text" placeholder="Expense Name" value={name} onChange={(e) => setName(e.target.value)} required />
-      <input type="number" placeholder="Expense Amount" value={amount} onChange={(e) => setAmount(e.target.value)} min="0.01" step="0.01" required />
-      <select value={category} onChange={(e) => setCategory(e.target.value)} required>
-        <option value="">Select category</option>
-        <option value="food">Food</option>
-        <option value="health">Health</option>
-        <option value="education">Education</option>
-        <option value="entertainment">Entertainment</option>
-        <option value="other">Other</option>
-      </select>
-      <textarea placeholder="Note" value={note} onChange={(e) => setNote(e.target.value)}></textarea>
-      <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
-      <input type="submit" value={editing ? 'Save Changes' : 'Add Expense'} />
-      {editing && <button type="button" onClick={onDone}>Cancel</button>}
-    </form>
+    <section className="form-card">
+      <h2 className="section-title">{editing ? 'Edit expense' : 'New expense'}</h2>
+      <form className="expense-form" onSubmit={handleSubmit}>
+        <input className="form-input" placeholder="Expense name" value={name} onChange={(e) => setName(e.target.value)} required />
+        <div className="form-row">
+          <input className="form-input" type="number" min="0.01" step="0.01" placeholder="Amount" value={amount} onChange={(e) => setAmount(e.target.value)} required />
+          <input className="form-input" type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+        </div>
+        <CategorySelect value={category} onChange={setCategory} />
+        <textarea className="form-textarea" placeholder="Note" value={note} onChange={(e) => setNote(e.target.value)} />
+        <div className="form-actions">
+          <button className="btn btn-primary">{editing ? 'Save Changes' : 'Add Expense'}</button>
+          {editing && <button type="button" className="btn btn-secondary" onClick={onDone}>Cancel</button>}
+        </div>
+      </form>
+    </section>
   )
 }
 
