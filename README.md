@@ -1,16 +1,58 @@
-# React + Vite
+# Smart Expense Manager
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A simple web app to record daily expenses and see where the money goes.
 
-Currently, two official plugins are available:
+**Live demo:** https://smart-expense-manager-eta.vercel.app/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Add, edit and delete expenses
+- Name, amount, category, date and note for each expense
+- Total spent and totals by category
+- Custom category dropdown
+- Data stays after a page reload (saved in the browser)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Built with
 
-## Expanding the Oxlint configuration
+- React and Vite
+- JavaScript and CSS
+- Browser `localStorage`
+- Vercel for hosting
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Run it on your computer
+
+You need [Node.js](https://nodejs.org) installed.
+
+```bash
+git clone https://github.com/shannu-banka/smart-expense-manager.git
+cd smart-expense-manager
+npm install
+npm run dev
+```
+
+Then open the `localhost` link shown in the terminal.
+
+## Project structure
+
+```
+src/
+├── components/   screen parts (header, dashboard, form, list, dropdown)
+├── hooks/        expense logic (useExpenses.js)
+├── App.jsx       connects the parts
+└── main.jsx      starts the app
+```
+
+## Good to know
+
+Expenses are stored only in your browser. They do not sync between devices, and clearing browser data removes them.
+
+## Planned
+
+- Income sources and a balance summary
+- Backup and restore
+- Installable app (PWA)
+- Automatic category suggestions
+
+## Author
+
+Shanmukha Srinivas ([@shannu-banka](https://github.com/shannu-banka))
