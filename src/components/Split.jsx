@@ -21,6 +21,12 @@ function settle(people, bill) {
       }
     }
   }
+  // whatever people still owe after paying each other goes to the bill
+  const rupees = (paise) => '₹' + (paise / 100).toLocaleString('en-IN')
+  for (const p of balance) {
+    if (p.left < 0) steps.push(`${p.name} pays ${rupees(-p.left)} to the bill`)
+    if (p.left > 0) steps.push(`${p.name} gets ${rupees(p.left)} back from the bill`)
+  }
   return { total, left, balance, steps }
 }
 
@@ -54,14 +60,10 @@ function Split() {
           {balance.map((p, i) => (
             <p key={people[i].id}><strong>{p.name}</strong>: paid {money(p.paid)}, share {money(p.share)}</p>
           ))}
-          {left !== 0 ? (
-            <p role="alert">{left > 0 ? `${money(left)} of the bill is not paid yet.` : `Paid amounts are ${money(-left)} more than the bill.`}</p>
-          ) : (
-            <>
-              <h2 className="section-title">Who pays whom</h2>
-              {steps.length === 0 ? <p>All settled 🎉</p> : steps.map((step, i) => <p key={i}>{step}</p>)}
-            </>
-          )}
+          {left > 0 && <p role="alert">{money(left)} of the bill is still unpaid.</p>}
+          {left < 0 && <p role="alert">Paid {money(-left)} more than the bill.</p>}
+          <h2 className="section-title">Who pays whom</h2>
+          {steps.length === 0 ? <p>All settled 🎉</p> : steps.map((step, i) => <p key={i}>{step}</p>)}
         </>
       )}
     </section>
