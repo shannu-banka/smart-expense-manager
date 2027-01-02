@@ -58,3 +58,9 @@
 .category-badge[data-category="Utilities"] { background: #fbeaf1; color: #8c2c55; }
 .category-dot[data-category="Transport"] { background: #0e9aa7; }
 .category-dot[data-category="Utilities"] { background: #c0497a; }
+
+.calendar button { box-shadow: 0 3px 0 var(--border-strong); margin-bottom: 3px; transition: transform .12s, box-shadow .12s; }
+.calendar button:hover { transform: translateY(-1px); box-shadow: 0 4px 0 var(--border-strong); }
+.calendar button:active { transform: translateY(3px); box-shadow: 0 0 0 var(--border-strong); }
+.calendar .marked { box-shadow: inset 0 -3px 0 #2d8a5f, 0 3px 0 var(--border-strong); }
+.calendar .on { box-shadow: 0 3px 0 #173c2c; }
