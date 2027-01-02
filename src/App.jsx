@@ -81,8 +81,8 @@ function App() {
         {tab === 'split' && <Split />}
       </main>
       {/* replace with your feedback email */}
-      <a className="feedback" href="mailto:YOUR_EMAIL@gmail.com?subject=Expense app feedback">Send feedback</a>
-      <Toast toast={toast} onDone={() => setToast(null)} />
+<a className="feedback" href="https://mail.google.com/mail/?view=cm&fs=1&to=projectsshannu@gmail.com
+&su=Expense%20app%20feedback" target="_blank" rel="noreferrer">Send feedback</a>      <Toast toast={toast} onDone={() => setToast(null)} />
     </div>
   )
 }
