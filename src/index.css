@@ -81,7 +81,6 @@ body {
 }
 
 /* Tabular Numbers for Currency */
-.tabular-nums,
 .total-amount,
 .category-amount,
 .expense-amount {
@@ -281,16 +280,7 @@ body {
   justify-content: space-between;
 }
 
-.edit-badge {
-  font-size: 0.72rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  background: var(--accent-soft);
-  color: var(--accent);
-  padding: 3px 8px;
-  border-radius: var(--radius-pill);
-}
+
 
 .expense-form {
   display: flex;
@@ -304,17 +294,6 @@ body {
   gap: 12px;
 }
 
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.form-label {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-}
 
 .form-input,
 .form-textarea {
@@ -393,13 +372,6 @@ body {
   box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.14);
 }
 
-.custom-select-chevron {
-  width: 16px;
-  height: 16px;
-  color: var(--text-secondary);
-  transition: transform 0.2s ease;
-  flex-shrink: 0;
-}
 
 .custom-select-trigger[aria-expanded="true"] .custom-select-chevron {
   transform: rotate(180deg);
@@ -447,12 +419,6 @@ body {
   background: transparent;
   text-align: left;
   transition: background-color 0.12s ease;
-}
-
-.custom-select-option-left {
-  display: flex;
-  align-items: center;
-  gap: 8px;
 }
 
 .custom-select-option:hover,
@@ -675,18 +641,6 @@ select.form-input {
   gap: 10px;
 }
 
-.empty-icon {
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
-  background: var(--bg-canvas);
-  border: 1px solid var(--border-light);
-  display: grid;
-  place-items: center;
-  font-size: 1.4rem;
-  margin-bottom: 4px;
-}
-
 .empty-title {
   font-size: 1.05rem;
   font-weight: 700;
@@ -747,15 +701,6 @@ select.form-input {
 .btn, .btn-ghost, .custom-select-trigger {
   transition: transform .15s ease, box-shadow .2s ease,
     background-color .2s ease, border-color .2s ease;
-}
-.btn:hover, .btn-ghost:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 14px rgba(24, 35, 30, .14);
-}
-.btn:active, .btn-ghost:active {
-  transform: translateY(0) scale(.94);
-  box-shadow: none;
-  transition-duration: .05s;
 }
 
 /* cards and rows ease in */

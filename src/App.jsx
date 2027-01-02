@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react'
 import Chart from './components/Chart'
 import Toast from './components/Toast'
+import Savings from './components/Savings'
+import Split from './components/Split'
 import Header from './components/Header'
 import Dashboard from './components/Dashboard'
 import Summary from './components/Summary'
@@ -48,7 +50,7 @@ function App() {
         {theme === 'dark' ? '☀️ Light' : '🌙 Dark'}
       </button>
       <nav className="tabs">
-        {['home', 'expenses', 'income', 'history'].map((name) => (
+        {['home', 'expenses', 'income', 'history', 'savings', 'split'].map((name) => (
           <button key={name} className={tab === name ? 'btn btn-primary' : 'btn btn-secondary'} onClick={() => setTab(name)}>
             {name[0].toUpperCase() + name.slice(1)}
           </button>
@@ -75,7 +77,11 @@ function App() {
             onUpdate={done(updateIncome, 'Income updated')} onDelete={done(deleteIncome, 'Income deleted')} />
         )}
         {tab === 'history' && <History income={income} expenses={expenses} />}
+        {tab === 'savings' && <Savings />}
+        {tab === 'split' && <Split />}
       </main>
+      {/* replace with your feedback email */}
+      <a className="feedback" href="mailto:YOUR_EMAIL@gmail.com?subject=Expense app feedback">Send feedback</a>
       <Toast toast={toast} onDone={() => setToast(null)} />
     </div>
   )
