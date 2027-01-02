@@ -1,0 +1,30 @@
+.tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 16px 0; }
+.tabs .btn { padding: 0 4px; }
+.screen, .history-list { animation: slide-in .35s ease; }
+@keyframes slide-in { from { opacity: 0; transform: translateX(24px); } }
+
+.progress { height: 10px; margin: 12px 0 6px; border-radius: 99px; background: var(--bg-hover); overflow: hidden; }
+.progress div { height: 100%; transition: width .5s ease; }
+
+.chart-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 28px; margin-top: 16px; }
+.donut { width: 150px; height: 150px; border-radius: 50%;
+  -webkit-mask: radial-gradient(circle, transparent 45px, #000 46px);
+  mask: radial-gradient(circle, transparent 45px, #000 46px); }
+.chart-card ul { list-style: none; }
+.chart-card li span { display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 50%; }
+
+.toast { position: fixed; left: 50%; bottom: 24px; translate: -50% 0; z-index: 100; white-space: nowrap;
+  padding: 12px 20px; border-radius: 99px; background: #1e6045; color: #fff;
+  box-shadow: 0 8px 24px rgba(0,0,0,.25); animation: toast-in .3s ease; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(16px); } }
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-canvas: #101512; --bg-surface: #19201c; --bg-subtle: #1f2823; --bg-hover: #29342e;
+  --border-light: #2c3831; --border-strong: #43534a;
+  --text-primary: #e9f0ec; --text-secondary: #a9b8af; --text-muted: #84938a;
+  --accent-soft: #1d3a2c; --danger: #ff9b92; --danger-soft: #3d1f1c;
+}
+[data-theme="dark"] .total-card, [data-theme="dark"] .app-logo-mark { background: #1e6045; color: #fff; }
+[data-theme="dark"] .btn-secondary, [data-theme="dark"] .btn-ghost { --edge: #0a0d0b; }
+[data-theme="dark"] .btn-primary { color: #fff; }

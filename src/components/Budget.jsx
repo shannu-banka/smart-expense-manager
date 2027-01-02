@@ -68,6 +68,10 @@ function Budget({ expenses, budget, onSave }) {
         ) : (
           <Notice>{money(max - spent)} left. Spent {money(spent)} of {money(max)}.</Notice>
         )}
+        <div className="progress">
+          <div style={{ width: Math.min((spent / max) * 100, 100) + '%',
+            background: spent > max ? '#d64545' : spent > max * 0.75 ? '#e0a100' : '#2d8a5f' }} />
+        </div>
         <p className="empty-text">{range[0]} to {range[1]}</p>
         {keptLast && <Notice>Good job! You stayed within your limit last time.</Notice>}
       </>
