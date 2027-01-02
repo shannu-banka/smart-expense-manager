@@ -743,3 +743,61 @@ select.form-input {
     border-top: 1px dashed var(--border-light);
   }
 }
+/* ---------- motion and feedback ---------- */
+.btn, .btn-ghost, .custom-select-trigger {
+  transition: transform .15s ease, box-shadow .2s ease,
+    background-color .2s ease, border-color .2s ease;
+}
+.btn:hover, .btn-ghost:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(24, 35, 30, .14);
+}
+.btn:active, .btn-ghost:active {
+  transform: translateY(0) scale(.94);
+  box-shadow: none;
+  transition-duration: .05s;
+}
+
+/* cards and rows ease in */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+}
+.total-card, .category-card, .form-card, .list-card {
+  animation: rise .4s ease backwards;
+}
+.expense-item, [role="alert"], [role="status"] {
+  animation: rise .3s ease backwards;
+}
+
+.list-card { transition: box-shadow .25s ease; }
+.list-card:hover { box-shadow: var(--shadow-md); }
+
+/* respect the "reduce motion" setting */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* ---------- 3D buttons ---------- */
+.btn, .btn-ghost {
+  --edge: #b9c2bc;
+  box-shadow: 0 4px 0 var(--edge), 0 6px 10px rgba(24, 35, 30, .15);
+  margin-bottom: 4px;
+}
+.btn-primary { --edge: #173c2c; }
+.btn-delete:hover { --edge: #e59a93; }
+
+.btn:hover, .btn-ghost:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 var(--edge), 0 9px 14px rgba(24, 35, 30, .18);
+}
+.btn:active, .btn-ghost:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 var(--edge), 0 1px 3px rgba(24, 35, 30, .2);
+}
+.history-list { animation: slide-in .35s ease; }
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(24px); }
+}

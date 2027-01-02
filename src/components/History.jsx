@@ -25,7 +25,7 @@ function History({ income, expenses }) {
       {rows.length === 0 ? (
         <p className="empty-state">No transactions yet</p>
       ) : (
-        <ul className="expense-list">
+        <ul className="expense-list history-list">
           {rows.map((item) => (
             <li key={item.id} className="expense-item">
               <div className="expense-info">
